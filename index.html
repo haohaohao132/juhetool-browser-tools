@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juhetool Browser Tools — Open-Source Client-Side Demos</title>
+<meta name="description" content="Single-file, zero-dependency client-side tool demos extracted from Juhetool's production engines. JSON, Base64, regex, hashing, JWT, QR codes and more — 100% browser-side.">
+<style>
+:root{--p:#4f46e5;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#f6f7fb;color:var(--ink);padding:48px 16px;}
+.wrap{max-width:960px;margin:0 auto;}
+.kicker{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p);}
+h1{font-size:2rem;margin:.3em 0 .4em;line-height:1.2;}
+.lead{color:var(--muted);font-size:1.02rem;line-height:1.6;margin:0 0 28px;max-width:640px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;transition:box-shadow .15s,transform .15s;}
+.card:hover{box-shadow:0 8px 24px rgba(15,23,42,.08);transform:translateY(-2px);}
+.card h3{margin:0 0 6px;font-size:1rem;}
+.card .desc{color:var(--muted);font-size:.82rem;line-height:1.5;margin:0 0 12px;min-height:2.4em;}
+.links{display:flex;gap:10px;font-size:.85rem;font-weight:600;}
+.links a{color:var(--p);text-decoration:none;}
+.links a:hover{text-decoration:underline;}
+.links .sep{color:var(--line);}
+.foot{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center;}
+.foot a{color:var(--p);font-weight:600;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Open source · MIT · Zero dependencies</div>
+  <h1>Juhetool Browser Tools</h1>
+  <p class="lead">Single-file client-side tool demos extracted from <a href="https://juhetool.cn" style="color:var(--p)">Juhetool</a>'s production engines. Open any demo in a browser — even offline — and it runs entirely on your machine. Nothing is uploaded, ever.</p>
+  <div class="grid" id="grid"></div>
+  <div class="foot">Built by <a href="https://juhetool.cn">Juhetool — 800+ free browser tools, no sign-up</a> · <a href="https://github.com/haohaohao132/juhetool-browser-tools">View source on GitHub</a></div>
+</div>
+<script>
+var tools = [
+  ['json-formatter','JSON Formatter & Validator','Format, minify or validate JSON with live syntax-error positions and key sorting.'],
+  ['base64-codec','Base64 Encoder / Decoder','UTF-8-safe Base64 encode and decode for text and tokens.'],
+  ['url-codec','URL Encoder / Decoder','Percent-encode and decode URLs and query strings.'],
+  ['hash-generator','Hash Generator (MD5 / SHA)','Compute MD5, SHA-1, SHA-256 and more with the Web Crypto API.'],
+  ['regex-tester','Regex Tester','Test regular expressions with live match highlighting and capture groups.'],
+  ['jwt-decoder','JWT Decoder','Decode JWT header and payload, inspect claims and expiry.'],
+  ['uuid-generator','UUID Generator','Generate UUID v4/v1/v7 and NanoIDs with cryptographic randomness.'],
+  ['timestamp-converter','Unix Timestamp Converter','Convert Unix timestamps to human dates and back, in any time zone.'],
+  ['number-base-converter','Number Base Converter','Convert integers between base 2 and 36.'],
+  ['markdown-preview','Markdown Previewer','Render Markdown to HTML in real time as you type.'],
+  ['diff-checker','Text Diff Checker','Compare two texts line by line with highlighted differences.'],
+  ['sql-formatter','SQL Formatter','Beautify and re-indent SQL queries.'],
+  ['csv-to-json','CSV ⇄ JSON Converter','Convert CSV data to JSON arrays and the way back.'],
+  ['password-generator','Password Generator','Generate strong random passwords with entropy feedback.'],
+  ['cron-generator','Cron Expression Generator','Build and explain Unix cron expressions.'],
+  ['qr-generator','QR Code Generator','Turn text or URLs into QR codes on a canvas, download as PNG.'],
+];
+var grid = document.getElementById('grid');
+tools.forEach(function (t) {
+  var d = document.createElement('div');
+  d.className = 'card';
+  d.innerHTML = '<h3>' + t[1] + '</h3><p class="desc">' + t[2] + '</p>'
+    + '<div class="links"><a href="./tools/' + t[0] + '/">Open demo</a><span class="sep">·</span>'
+    + '<a href="https://juhetool.cn/tools/run/tool-' + t[0] + '/" rel="noopener">Live version</a></div>';
+  grid.appendChild(d);
+});
+</script>
+</body>
+</html>
